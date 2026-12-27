@@ -1,0 +1,10 @@
+name: teller_cash_reconciliation
+description: Reconciles a branch's teller drawers at the end of a shift.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.25.0
