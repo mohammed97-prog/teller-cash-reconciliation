@@ -6,7 +6,7 @@ closely enough to sign the day off.
 
 ## Status
 
-The rules are written and covered by unit tests that pass with the plain Dart
+The rules are written and covered by 12 unit tests that pass with the plain Dart
 SDK. The app on top of them is not built yet.
 
 ## What works now
@@ -20,6 +20,8 @@ SDK. The app on top of them is not built yet.
   the drawer cannot be signed off until a note explains the difference
 - A signed off drawer cannot be signed off a second time, so the count that was
   accepted stays the one on the record
+- The day as a CSV for the cash office: one line per drawer with the expected
+  figure, the count, the difference and who signed it off, then the branch total
 - The branch day: the drawers still open, those signed off, how many are counted,
   the differences added up with over and short cancelling, and the drawers that
   still need a note
