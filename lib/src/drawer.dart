@@ -138,3 +138,45 @@ class BranchDay {
 
 /// Money to two places, which is the unit the count is entered in.
 double round2(double value) => (value * 100).roundToDouble() / 100;
+
+/// The day as a CSV for the cash office: one line per drawer with what the
+/// system expected, what was counted, the difference and who signed it off,
+/// then the branch total of the differences.
+String dayCsv(BranchDay day) {
+  final buffer = StringBuffer('teller,date,opening_float,expected,counted,'
+      'difference,signed_off_by,note\n');
+  for (final d in day.drawers) {
+    buffer.writeln([
+      csvField(d.teller),
+      isoDate(d.date),
+      d.openingFloat.toStringAsFixed(2),
+      d.expected.toStringAsFixed(2),
+      d.counted == null ? '' : d.counted!.toStringAsFixed(2),
+      d.difference == null ? '' : d.difference!.toStringAsFixed(2),
+      csvField(d.signedOffBy ?? ''),
+      csvField(d.note ?? ''),
+    ].join(','));
+  }
+  buffer.writeln([
+    'TOTAL',
+    '',
+    '',
+    '',
+    '',
+    day.totalDifference.toStringAsFixed(2),
+    '',
+    '',
+  ].join(','));
+  return buffer.toString();
+}
+
+/// A field quoted only when it holds a comma or a quote, which is what a
+/// spreadsheet needs and no more.
+String csvField(String value) => value.contains(',') || value.contains('"')
+    ? '"${value.replaceAll('"', '""')}"'
+    : value;
+
+/// A date as YYYY-MM-DD, the shape a spreadsheet sorts.
+String isoDate(DateTime d) => '${d.year.toString().padLeft(4, '0')}-'
+    '${d.month.toString().padLeft(2, '0')}-'
+    '${d.day.toString().padLeft(2, '0')}';
