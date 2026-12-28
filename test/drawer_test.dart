@@ -102,4 +102,26 @@ void main() {
     expect(after.signedOff.length, 1);
     expect(after.open.length, 2);
   });
+
+  test('the day CSV has a header, a line per drawer and the total', () {
+    final branch = BranchDay(drawers: [
+      drawer(count: [const Denomination(value: 100, count: 14)]),
+      drawer(
+        count: [const Denomination(value: 100, count: 12)],
+        note: 'short, counting again',
+      ),
+    ]);
+    final lines = dayCsv(branch).trim().split('\n');
+    expect(lines.first,
+        'teller,date,opening_float,expected,counted,difference,signed_off_by,note');
+    expect(lines[1], 'Amal,2026-12-27,1000.00,1300.00,1400.00,100.00,,');
+    expect(lines[2], 'Amal,2026-12-27,1000.00,1300.00,1200.00,-100.00,,'
+        '"short, counting again"');
+    expect(lines.last, 'TOTAL,,,,,0.00,,');
+  });
+
+  test('an open drawer leaves the counted and difference columns empty', () {
+    final lines = dayCsv(BranchDay(drawers: [drawer()])).trim().split('\n');
+    expect(lines[1], 'Amal,2026-12-27,1000.00,1300.00,,,,');
+  });
 }
