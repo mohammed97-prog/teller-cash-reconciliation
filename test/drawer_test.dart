@@ -124,4 +124,20 @@ void main() {
     final lines = dayCsv(BranchDay(drawers: [drawer()])).trim().split('\n');
     expect(lines[1], 'Amal,2026-12-27,1000.00,1300.00,,,,');
   });
+
+  test('a signed off drawer can be reopened with a reason', () {
+    final signed = drawer(
+      count: [const Denomination(value: 100, count: 13)],
+      signedOffBy: 'Head teller',
+    );
+    final reopened = signed.reopen('Branch manager', 'teller miscounted');
+    expect(reopened.isSignedOff, isFalse);
+    expect(reopened.note, 'reopened by Branch manager: teller miscounted');
+    expect(reopened.counted, 1300);
+  });
+
+  test('an open drawer is not reopened', () {
+    final d = drawer(count: [const Denomination(value: 100, count: 13)]);
+    expect(d.reopen('Branch manager', 'x').note, isNull);
+  });
 }
