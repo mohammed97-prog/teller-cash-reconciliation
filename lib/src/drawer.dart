@@ -94,6 +94,20 @@ class DrawerDay {
     return (note ?? '').trim().isNotEmpty;
   }
 
+  /// A drawer that was signed off and has to be counted again: the sign-off is
+  /// cleared and the count kept until the new one is entered. The reason is
+  /// kept, because a reopened drawer is what an auditor asks about.
+  DrawerDay reopen(String by, String reason) => isSignedOff
+      ? DrawerDay(
+          teller: teller,
+          date: date,
+          openingFloat: openingFloat,
+          movements: movements,
+          count: count,
+          note: 'reopened by $by: $reason',
+        )
+      : this;
+
   /// The drawer as signed off, or the same drawer when it cannot be.
   DrawerDay signOff(String by, double tolerance) => canSignOff(tolerance)
       ? DrawerDay(
