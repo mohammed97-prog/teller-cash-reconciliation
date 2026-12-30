@@ -140,4 +140,22 @@ void main() {
     final d = drawer(count: [const Denomination(value: 100, count: 13)]);
     expect(d.reopen('Branch manager', 'x').note, isNull);
   });
+
+  test('the day closes only when every drawer is signed off', () {
+    final partly = BranchDay(drawers: [
+      drawer(count: [const Denomination(value: 100, count: 13)], signedOffBy: 'H'),
+      drawer(),
+    ]);
+    expect(partly.canClose, isFalse);
+    expect(partly.stillOpenAtClose.length, 1);
+    final whole = BranchDay(drawers: [
+      drawer(count: [const Denomination(value: 100, count: 13)], signedOffBy: 'H'),
+      drawer(count: [const Denomination(value: 100, count: 13)], signedOffBy: 'H'),
+    ]);
+    expect(whole.canClose, isTrue);
+  });
+
+  test('a day with no drawers is not a day to close', () {
+    expect(const BranchDay(drawers: []).canClose, isFalse);
+  });
 }
