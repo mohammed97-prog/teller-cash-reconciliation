@@ -6,7 +6,7 @@ closely enough to sign the day off.
 
 ## Status
 
-The rules are written and covered by 14 unit tests that pass with the plain Dart
+The rules are written and covered by 16 unit tests that pass with the plain Dart
 SDK. The app on top of them is not built yet.
 
 ## What works now
@@ -24,6 +24,9 @@ SDK. The app on top of them is not built yet.
   and keeps the reason on the drawer for an auditor
 - The day as a CSV for the cash office: one line per drawer with the expected
   figure, the count, the difference and who signed it off, then the branch total
+- The day closes only when every drawer is counted and signed off, and the
+  drawers still open are named, because a drawer left open is cash nobody has
+  vouched for
 - The branch day: the drawers still open, those signed off, how many are counted,
   the differences added up with over and short cancelling, and the drawers that
   still need a note
