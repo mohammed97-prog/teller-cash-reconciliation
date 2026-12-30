@@ -123,6 +123,10 @@ class DrawerDay {
 }
 
 /// The branch's drawers for one day.
+///
+/// The day closes only when every drawer has been counted and signed off: a
+/// drawer still open is cash nobody has vouched for, and the close is the point
+/// the branch takes responsibility for the cash it holds.
 class BranchDay {
   const BranchDay({required this.drawers});
 
@@ -141,6 +145,12 @@ class BranchDay {
   /// branch is out or up for the day. Uncounted drawers add nothing.
   double get totalDifference => round2(
       drawers.fold(0.0, (sum, d) => sum + (d.difference ?? 0.0)));
+
+  /// Whether the day can be closed: every drawer counted and signed off.
+  bool get canClose => drawers.isNotEmpty && open.isEmpty;
+
+  /// The drawers still to be counted or signed off when the day is closed.
+  List<DrawerDay> get stillOpenAtClose => open;
 
   /// The drawers over the tolerance that still need a note before they can be
   /// signed off.
