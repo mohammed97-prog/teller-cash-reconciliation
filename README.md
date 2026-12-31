@@ -6,8 +6,9 @@ closely enough to sign the day off.
 
 ## Status
 
-The rules are written and covered by 16 unit tests that pass with the plain Dart
-SDK. The app on top of them is not built yet.
+The rules are covered by 16 unit tests that pass with the plain Dart SDK, and
+the Flutter app on top of them is built and runs: the drawers screen and the
+count screen below were built and opened in a browser from this source.
 
 ## What works now
 
@@ -30,6 +31,26 @@ SDK. The app on top of them is not built yet.
 - The branch day: the drawers still open, those signed off, how many are counted,
   the differences added up with over and short cancelling, and the drawers that
   still need a note
+
+## The app
+
+Two screens so far:
+
+- **Drawers** lists the tellers of the day with the figure the system expects,
+  whether the drawer has been counted, and its difference once it has, plus the
+  line that says how many drawers are still open and whether the day can close.
+- **Count** is the count of one drawer: a line for each note and coin, the
+  count stepping up and down, the total building as it goes, the difference
+  against the expected figure in red when it is outside the tolerance, a note
+  for that difference, and the sign off held back until the drawer can take it.
+
+## Run the app
+
+```
+flutter pub get
+flutter create --platforms=web .
+flutter run -d chrome
+```
 
 ## What is planned
 
