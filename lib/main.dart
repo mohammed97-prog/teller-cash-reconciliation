@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'format.dart';
+import 'screens/close_screen.dart';
 import 'screens/count_screen.dart';
 import 'src/drawer.dart';
 
@@ -89,6 +90,16 @@ class _DrawersScreenState extends State<DrawersScreen> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => CloseScreen(day: day)),
+              ),
+              icon: const Icon(Icons.event_available_outlined, size: 18),
+              label: const Text('Day close'),
+            ),
+          ),
           for (var i = 0; i < drawers.length; i++)
             Card(
               child: ListTile(
