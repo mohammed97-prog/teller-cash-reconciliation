@@ -34,7 +34,7 @@ count screen below were built and opened in a browser from this source.
 
 ## The app
 
-Two screens so far:
+Three screens so far:
 
 - **Drawers** lists the tellers of the day with the figure the system expects,
   whether the drawer has been counted, and its difference once it has, plus the
@@ -43,6 +43,10 @@ Two screens so far:
   count stepping up and down, the total building as it goes, the difference
   against the expected figure in red when it is outside the tolerance, a note
   for that difference, and the sign off held back until the drawer can take it.
+
+- **Day close** gathers the day: every drawer with its difference, the
+  differences added up, the day as a CSV with a copy button, and the close
+  button held back until every drawer is signed off.
 
 ## Run the app
 
