@@ -44,6 +44,9 @@ Three screens so far:
   against the expected figure in red when it is outside the tolerance, a note
   for that difference, and the sign off held back until the drawer can take it.
 
+- The day is kept in the browser, so a count entered before a reload or a
+  closed tab is still there when the app is opened again. A saved day that
+  cannot be read is dropped rather than half loaded.
 - **Day close** gathers the day: every drawer with its difference, the
   differences added up, the day as a CSV with a copy button, and the close
   button held back until every drawer is signed off.
