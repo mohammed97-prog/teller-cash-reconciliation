@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'format.dart';
+import 'src/day_json.dart';
+import 'storage.dart';
 import 'screens/close_screen.dart';
 import 'screens/count_screen.dart';
 import 'src/drawer.dart';
@@ -57,7 +59,19 @@ class DrawersScreen extends StatefulWidget {
 }
 
 class _DrawersScreenState extends State<DrawersScreen> {
-  late List<DrawerDay> drawers = List.of(sampleDrawers);
+  late List<DrawerDay> drawers = _savedOrSample();
+
+  /// The day the browser remembers, or the sample day on a first visit.
+  static List<DrawerDay> _savedOrSample() {
+    final saved = readSavedDay();
+    if (saved != null) {
+      final day = decodeDay(saved);
+      if (day != null && day.isNotEmpty) return day;
+    }
+    return List.of(sampleDrawers);
+  }
+
+  void _save() => writeDay(encodeDay(drawers));
 
   BranchDay get day => BranchDay(drawers: drawers);
 
@@ -66,7 +80,10 @@ class _DrawersScreenState extends State<DrawersScreen> {
       MaterialPageRoute(builder: (_) => CountScreen(drawer: drawers[index])),
     );
     if (counted != null) {
-      setState(() => drawers[index] = counted);
+      setState(() {
+        drawers[index] = counted;
+        _save();
+      });
     }
   }
 
